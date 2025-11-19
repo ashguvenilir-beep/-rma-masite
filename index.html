@@ -13,8 +13,9 @@
             min-height: 100vh;
             margin: 0;
             background-color: #fce4ec; /* Açık Pembe Arka Plan */
-            font-family: 'Comic Sans MS', cursive, sans-serif; /* Daha sevimli bir font */
+            font-family: 'Comic Sans MS', cursive, sans-serif; 
             text-align: center;
+            position: relative; /* Footer'ı sabitlemek için gereklidir */
         }
 
         .container {
@@ -22,6 +23,7 @@
             padding: 50px;
             border-radius: 20px;
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            z-index: 10; 
         }
 
         h1 {
@@ -34,8 +36,8 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 30px; /* Butonlar arası boşluk */
-            min-height: 80px; /* Butonların yerini korumak için */
+            gap: 30px; 
+            min-height: 80px; 
         }
 
         .buttons button {
@@ -45,31 +47,43 @@
             cursor: pointer;
             border: none;
             border-radius: 10px;
-            transition: background-color 0.3s, transform 0.2s, font-size 0.5s, padding 0.5s; /* Geçişleri yumuşatır */
+            transition: background-color 0.3s, transform 0.2s, font-size 0.5s, padding 0.5s; 
             font-weight: bold;
         }
 
         #yesButton {
-            background-color: #4CAF50; /* Yeşil */
+            background-color: #4CAF50; 
             color: white;
         }
 
         #noButton {
-            background-color: #f44336; /* Kırmızı */
+            background-color: #f44336; 
             color: white;
         }
 
         #message {
             margin-top: 30px;
             font-size: 1.5em;
-            color: #ff5722; /* Turuncu tonu */
+            color: #ff5722; 
             font-weight: bold;
+        }
+
+        /* Footer Stili */
+        .footer {
+            position: fixed; 
+            bottom: 10px;    
+            right: 10px;     
+            color: #e91e63;  
+            font-size: 0.9em;
+            opacity: 0.7; 
+            padding: 5px 10px;
+            z-index: 5; 
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>Beni Seviyor Musun? ❤️</h1>
+        <h1>IRMAĞIMMM, Beni Seviyor Musun? ❤️</h1>
         <div class="buttons">
             <button id="yesButton">Evet</button>
             <button id="noButton">Hayır</button>
@@ -77,49 +91,44 @@
         <p id="message">Dürüst olmalısın... 😉</p>
     </div>
 
+    <footer class="footer">
+        Siteyi Yapan Kişi: -ash5000
+    </footer>
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const yesButton = document.getElementById('yesButton');
             const noButton = document.getElementById('noButton');
             const message = document.getElementById('message');
 
-            // Evet butonunun başlangıç boyutu
             let yesSize = 16; 
             
             // "Hayır" butonuna tıklandığında
             noButton.addEventListener('click', () => {
-                // Evet butonunu büyüt
                 yesSize += 10;
                 yesButton.style.fontSize = `${yesSize}px`;
                 yesButton.style.padding = `${15 + yesSize / 5}px ${30 + yesSize / 3}px`;
                 
-                // Mesajı değiştir
                 message.textContent = "HAYIR kabul edilmiyor. Tekrar dene, büyüdü! 😄";
                 
-                // "Hayır" butonunu anlık küçültme animasyonu
                 noButton.style.transform = 'scale(0.8)'; 
                 setTimeout(() => noButton.style.transform = 'scale(1)', 100); 
             });
 
             // "Evet" butonuna tıklandığında
             yesButton.addEventListener('click', () => {
-                // Başarı mesajı ve kutlama
-                message.textContent = "BİLİYORDUM! Ben de seni çok seviyorum! AŞKIMSIN! 🥰";
+                // Mesaj buraya da eklendi
+                message.textContent = "BİLİYORDUM! Ben de seni çok seviyorum IRMAĞIMMM! AŞKIMSIN! 🥰";
                 
-                // "Hayır" butonunu gizle
                 noButton.style.display = 'none';
                 
-                // "Evet" butonunu kutlama moduna al
-                yesButton.textContent = "IRMAĞIMMMM! ❤️";
-                yesButton.style.backgroundColor = '#FFD700'; // Altın sarısı
+                yesButton.textContent = "TEŞEKKÜRLER! ❤️";
+                yesButton.style.backgroundColor = '#FFD700'; 
                 yesButton.style.color = '#e91e63';
-                yesButton.style.pointerEvents = 'none'; // Tekrar tıklanamaz yap
+                yesButton.style.pointerEvents = 'none'; 
                 
-                // Butonun son büyüklüğünü ayarlama
                 yesButton.style.fontSize = '3em';
                 yesButton.style.padding = '30px 60px';
-                
-                // Opsiyonel: Küçük bir gecikmeyle başka bir sayfaya yönlendirme veya başka bir içerik gösterme eklenebilir.
             });
         });
     </script> 
