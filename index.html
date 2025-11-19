@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aşk Sorusu</title>
+    
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #fce4ec; /* Açık Pembe Arka Plan */
+            font-family: 'Comic Sans MS', cursive, sans-serif; /* Daha sevimli bir font */
+            text-align: center;
+        }
+
+        .container {
+            background-color: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #e91e63; /* Koyu Pembe Başlık */
+            margin-bottom: 40px;
+            font-size: 2.5em;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px; /* Butonlar arası boşluk */
+            min-height: 80px; /* Butonların yerini korumak için */
+        }
+
+        .buttons button {
+            padding: 10px 20px;
+            margin: 0;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+            transition: background-color 0.3s, transform 0.2s, font-size 0.5s, padding 0.5s; /* Geçişleri yumuşatır */
+            font-weight: bold;
+        }
+
+        #yesButton {
+            background-color: #4CAF50; /* Yeşil */
+            color: white;
+        }
+
+        #noButton {
+            background-color: #f44336; /* Kırmızı */
+            color: white;
+        }
+
+        #message {
+            margin-top: 30px;
+            font-size: 1.5em;
+            color: #ff5722; /* Turuncu tonu */
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Beni Seviyor Musun? ❤️</h1>
+        <div class="buttons">
+            <button id="yesButton">Evet</button>
+            <button id="noButton">Hayır</button>
+        </div>
+        <p id="message">Dürüst olmalısın... 😉</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const yesButton = document.getElementById('yesButton');
+            const noButton = document.getElementById('noButton');
+            const message = document.getElementById('message');
+
+            // Evet butonunun başlangıç boyutu
+            let yesSize = 16; 
+            
+            // "Hayır" butonuna tıklandığında
+            noButton.addEventListener('click', () => {
+                // Evet butonunu büyüt
+                yesSize += 10;
+                yesButton.style.fontSize = `${yesSize}px`;
+                yesButton.style.padding = `${15 + yesSize / 5}px ${30 + yesSize / 3}px`;
+                
+                // Mesajı değiştir
+                message.textContent = "HAYIR kabul edilmiyor. Tekrar dene, büyüdü! 😄";
+                
+                // "Hayır" butonunu anlık küçültme animasyonu
+                noButton.style.transform = 'scale(0.8)'; 
+                setTimeout(() => noButton.style.transform = 'scale(1)', 100); 
+            });
+
+            // "Evet" butonuna tıklandığında
+            yesButton.addEventListener('click', () => {
+                // Başarı mesajı ve kutlama
+                message.textContent = "BİLİYORDUM! Ben de seni çok seviyorum! AŞKIMSIN! 🥰";
+                
+                // "Hayır" butonunu gizle
+                noButton.style.display = 'none';
+                
+                // "Evet" butonunu kutlama moduna al
+                yesButton.textContent = "IRMAĞIMMMM! ❤️";
+                yesButton.style.backgroundColor = '#FFD700'; // Altın sarısı
+                yesButton.style.color = '#e91e63';
+                yesButton.style.pointerEvents = 'none'; // Tekrar tıklanamaz yap
+                
+                // Butonun son büyüklüğünü ayarlama
+                yesButton.style.fontSize = '3em';
+                yesButton.style.padding = '30px 60px';
+                
+                // Opsiyonel: Küçük bir gecikmeyle başka bir sayfaya yönlendirme veya başka bir içerik gösterme eklenebilir.
+            });
+        });
+    </script> 
+</body>
+</html>
